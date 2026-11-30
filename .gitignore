@@ -1,0 +1,64 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+*_credentials.*
+*credentials*
+*password*
+*secret*
+*token*
+
+# Server backups, exports and sensitive connection files
+*.bak
+*.backup
+*.old
+*.orig
+*.dump
+*.sql.gz
+*.rdp
+*.ppk
+*.ovpn
+*.conf.local
+*.config.local
+*host-inventory*
+*ip-address-export*
+*user-export*
+*domain-export*
+
+# VM images and local virtual machine state
+*.vmdk
+*.vdi
+*.vhd
+*.vhdx
+*.ova
+*.vmx
+*.vmsd
+*.vmsn
+*.nvram
+*.iso
+
+# Logs, captures and temporary files
+*.log
+*.pcap
+*.pcapng
+*.tmp
+*.swp
+*.dmp
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
