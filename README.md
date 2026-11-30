@@ -61,6 +61,10 @@ After a fix, I check the service from the user's point of view. For backup work,
 
 The scripts and configuration examples are starting points for learning and controlled testing. Review them before running anything, especially in a production environment. The inventory scripts are read-only, but their output may still contain host or network details, so check it before sharing.
 
+## Validation
+
+- [Validation register](./VALIDATION-REGISTER.md) - test status, evidence requirements and publication safeguards.
+
 ## Related portfolios
 
 - [Network Engineering](https://github.com/thnayem/network-engineering-portfolio)
