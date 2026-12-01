@@ -16,7 +16,6 @@ I start with service impact and evidence, not assumptions. I check what changed,
 ## Server infrastructure implementations
 
 - [Dedicated LanCache server on CentOS 8](../linux/centos-8/lancache-server.md) — bare-metal deployment, 128 GB RAM, separate NVMe OS storage, RAID-backed SSD cache storage, custom DNS and 2 × 10 GbE LACP uplinks.
-- [Server-based RouterOS Core NAT](../network-appliances/routeros-x86-core-nat/README.md) — RouterOS 6.48.6 configuration review for an x86 server-class software router, including BGP, static/blackhole routing, NAT/netmap, service address-lists, disabled PBR rules and management-security findings.
 
 ## Case study 1 — Virtual machine is running, but the application is unavailable
 
