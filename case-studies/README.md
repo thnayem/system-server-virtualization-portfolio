@@ -13,6 +13,10 @@ I start with service impact and evidence, not assumptions. I check what changed,
 5. Validate the service from the user's perspective.
 6. Document the timeline, root cause, recovery, and prevention.
 
+## Dedicated server implementation
+
+- [Dedicated LanCache server on CentOS 8](../linux/centos-8/lancache-server.md) — bare-metal deployment, 128 GB RAM, separate NVMe OS storage, RAID-backed SSD cache storage, custom DNS and 2 × 10 GbE LACP uplinks.
+
 ## Case study 1 — Virtual machine is running, but the application is unavailable
 
 **Example symptom:** The hypervisor shows a VM as powered on, but users cannot reach the hosted application.
