@@ -6,6 +6,12 @@ This page is specifically about **CentOS Linux 8**, not CentOS Stream 8.
 
 This reference is retained for legacy-system administration, migration assessment, and controlled lab work. It is not an endorsement to keep an internet-facing CentOS Linux 8 server in service.
 
+## Dedicated LanCache server deployment
+
+I also built a dedicated bare-metal LanCache server on CentOS 8. The server used a 512 GB NVMe OS drive, 128 GB RAM, 16 × 4 TB hot-swap SSDs for cache storage, and two 10 GbE links combined with LACP. The RAID level is intentionally not disclosed.
+
+See [Dedicated LanCache Server — Bare-Metal Deployment](./lancache-server.md) for the hardware overview, Docker Compose workflow, DNS A-record configuration, storage planning and operational checks.
+
 ## Identify the exact platform
 
 ```bash
