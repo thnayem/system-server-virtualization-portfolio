@@ -32,6 +32,7 @@ I keep company hostnames, IP plans, backups, credentials and internal details pr
 - [Operations and maintenance](operations/README.md)
 - [Infrastructure design references](design/README.md)
 - [Server operations case studies](case-studies/README.md)
+- [Server-based RouterOS Core NAT platform](network-appliances/routeros-x86-core-nat/README.md)
 
 ## Practical administration scripts
 
