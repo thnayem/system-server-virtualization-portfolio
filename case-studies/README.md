@@ -1,21 +1,22 @@
 # Server & Virtualization Operations Case Studies
 
-These walkthroughs demonstrate a disciplined troubleshooting method for Windows Server, Linux, storage, backup, and VMware environments. They are sanitized reference scenarios, not claims that every exact symptom or command was observed in a named production environment. Validate commands against the operating system and release in use.
+These walkthroughs demonstrate a disciplined troubleshooting method for Windows Server, Linux, storage, backup, VMware and server-hosted infrastructure services. They are sanitized reference scenarios. Validate commands and design assumptions against the actual platform and release.
 
 ## My troubleshooting approach
 
 I start with service impact and evidence, not assumptions. I check what changed, identify the affected layer, preserve logs, and avoid rebooting or making multiple changes before understanding the risk.
 
-1. Establish affected users, services, hosts, and start time.
-2. Check monitoring, recent changes, system logs, capacity, and dependencies.
-3. Narrow the fault to host, guest OS, storage, network, identity, or application.
+1. Establish affected users, services, hosts and start time.
+2. Check monitoring, recent changes, system logs, capacity and dependencies.
+3. Narrow the fault to host, guest OS, storage, network, identity or application.
 4. Agree on the safest recovery action and rollback point.
 5. Validate the service from the user's perspective.
-6. Document the timeline, root cause, recovery, and prevention.
+6. Document the timeline, root cause, recovery and prevention.
 
-## Dedicated server implementation
+## Server infrastructure implementations
 
 - [Dedicated LanCache server on CentOS 8](../linux/centos-8/lancache-server.md) — bare-metal deployment, 128 GB RAM, separate NVMe OS storage, RAID-backed SSD cache storage, custom DNS and 2 × 10 GbE LACP uplinks.
+- [Server-based RouterOS Core NAT](../network-appliances/routeros-x86-core-nat/README.md) — RouterOS 6.48.6 configuration review for an x86 server-class software router, including BGP, static/blackhole routing, NAT/netmap, service address-lists, disabled PBR rules and management-security findings.
 
 ## Case study 1 — Virtual machine is running, but the application is unavailable
 
@@ -61,7 +62,7 @@ Test-NetConnection <server> -Port <port>
 VMware checks:
 - Confirm VM power state and recent tasks/events.
 - Review datastore capacity and host alarms.
-- Verify vNIC connected state, port group, VLAN, and uplink health.
+- Verify vNIC connected state, port group, VLAN and uplink health.
 - Check snapshots and storage latency before making changes.
 
 **Recovery principle:** Restart only the affected service when evidence points to that service and the impact is understood. A VM power cycle is not a substitute for diagnosis.
@@ -83,11 +84,9 @@ lvs
 vgs
 ```
 
-Check both block usage and inode usage. Identify the growing directory and owning service before deleting or truncating anything. Review log rotation, application retention, temporary files, and backup staging.
+Check both block usage and inode usage. Identify the growing directory and owning service before deleting or truncating anything. Review log rotation, application retention, temporary files and backup staging.
 
-**Safer remediation:** Preserve required logs, confirm retention policy, rotate or archive approved files, and expand storage only after checking the underlying virtual disk, partition, filesystem, and LVM layout.
-
-Example LVM commands are intentionally not presented as a universal one-liner. The correct sequence depends on whether the disk, partition, PV, VG, LV, and filesystem have already been expanded.
+**Safer remediation:** Preserve required logs, confirm retention policy, rotate or archive approved files, and expand storage only after checking the underlying virtual disk, partition, filesystem and LVM layout.
 
 ## Case study 3 — Shared folder access fails after a Windows update or policy change
 
@@ -105,30 +104,19 @@ Test-NetConnection <fileserver> -Port 445
 Get-WinEvent -LogName Microsoft-Windows-SMBClient/Connectivity -MaxEvents 30
 ```
 
-Review name resolution, TCP 445 reachability, SMB dialect/security policy, signing requirements, share permissions, NTFS permissions, and the client/server event logs. Do not weaken SMB security settings as a first response. If a compatibility exception is unavoidable, document the risk, scope, approval, and expiry.
+Review name resolution, TCP 445 reachability, SMB dialect/security policy, signing requirements, share permissions, NTFS permissions and client/server event logs. Do not weaken SMB security settings as a first response.
 
 ## Case study 4 — Backup job succeeded, but restore readiness is uncertain
 
 A green backup status is not proof that a business service can be recovered.
 
-### Practical restore-readiness workflow
-
 1. Identify the service owner and recovery priority.
-2. Record recovery dependencies: VM, database, DNS, identity, network, certificates, and application configuration.
-3. Confirm backup date, retention, encryption, and repository availability.
+2. Record dependencies: VM, database, DNS, identity, network, certificates and application configuration.
+3. Confirm backup date, retention, encryption and repository availability.
 4. Perform an approved test restore to an isolated location.
-5. Validate boot, data consistency, application access, and permissions.
-6. Record actual recovery time and any gap against the agreed RTO/RPO.
+5. Validate boot, data consistency, application access and permissions.
+6. Record actual recovery time and any gap against agreed RTO/RPO.
 7. Assign remediation for missing dependencies or failed restore steps.
-
-```mermaid
-flowchart LR
-  A[Backup completed] --> B[Select recovery point]
-  B --> C[Isolated test restore]
-  C --> D[Boot and data validation]
-  D --> E[Application owner verification]
-  E --> F[Record RTO/RPO evidence]
-```
 
 ## Incident and maintenance record template
 
@@ -143,18 +131,10 @@ flowchart LR
 | Follow-up | Prevention, owner, due date |
 | Change | Approval, window, backup, rollback, result |
 
-## Time and task management during an incident
-
-- Work on service restoration before low-priority housekeeping.
-- Assign a clear incident lead and separate investigation tasks where people are available.
-- Keep one shared timeline so parallel work does not become conflicting work.
-- Set a realistic next-update time and communicate even when there is no new technical finding.
-- After restoration, schedule root-cause and preventive work instead of allowing it to disappear into the next urgent ticket.
-
 ## Safe-use boundary
 
-Commands containing placeholders are examples. Check permissions, application dependencies, backup integrity, platform version, and organizational change policy before execution. Never publish real hostnames, IP addresses, credentials, keys, user data, or employer logs.
+Commands containing placeholders are examples. Check permissions, application dependencies, backup integrity, platform version and organizational change policy before execution. Never publish real hostnames, IP addresses, credentials, keys, user data or employer logs.
 
 ---
 
-**A note on this documentation:** The technical work and experience behind these notes are mine. Some wording and the way I have organized the material have had AI assistance, mainly to make the writing clearer and save time. The examples, decisions and work described are not AI-generated. I check what I publish and stand behind it.
+**Documentation note:** The technical work and experience behind these notes are mine. Some wording and organization have had AI assistance for clarity. I review what I publish and take responsibility for it.
