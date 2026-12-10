@@ -29,6 +29,7 @@ I keep company hostnames, IP plans, backups, credentials and internal details pr
 - [Virtual machines for infrastructure services](vmware/virtual-machines/README.md)
 - [PowerShell examples](scripts/powershell/README.md)
 - [Bash examples](scripts/bash/README.md)
+- [Linux terminal tips and tricks](linux/tips-and-tricks/linux-terminal-productivity-tips.md)
 - [Operations and maintenance](operations/README.md)
 - [Infrastructure design references](design/README.md)
 - [Server operations case studies](case-studies/README.md)
