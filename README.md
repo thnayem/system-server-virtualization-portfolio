@@ -3,7 +3,7 @@
 **Tanvir Nayem (Md. Tanvir Hossain)**  
 IT Infrastructure & Operations | Windows Server | Linux | VMware | Bangladesh
 
-This is the systems and server administration portfolio of Tanvir Nayem (GitHub: `thnayem`), also known as Md. Tanvir Hossain. I am an IT Infrastructure & Operations professional with 6+ years of experience across corporate IT and ISP environments, including current corporate IT operations supporting 250+ users and earlier multi-site infrastructure support. My work and learning areas include Windows Server, Linux, VMware, virtual machines, storage, backup, maintenance, remote troubleshooting and service continuity.
+This repository is a technical documentation space for systems and server administration. It brings together practical references, sanitized operational notes, independent lab work and administration scripts for Windows Server, Linux, VMware, virtual machines, storage, backup, maintenance, remote troubleshooting and service continuity.
 
 This repository brings together practical notes on Windows Server, Linux, VMware, virtual machines, storage, backup, maintenance and troubleshooting. It reflects a mix of production experience, sanitized references and independent lab work.
 
